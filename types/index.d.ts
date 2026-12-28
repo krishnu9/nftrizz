@@ -1,10 +1,8 @@
-
 export type NavItem = {
-    title: string
-    href: string
-    disabled: boolean
+  title: string
+  href: string
 }
 
 export type HomeConfig = {
-    mainNav: NavItem[]
+  mainNav: NavItem[]
 }
