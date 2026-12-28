@@ -1,20 +1,31 @@
 "use client"
-import { NavItem as MainNavItem } from "@/types"
+
 import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { cn } from "@/lib/utils"
+import type { NavItem } from "@/types"
 
-interface MainNavProps {
-    items: MainNavItem[]
-    children?: React.ReactNode
-}
-
-export function MainNav({items, children}: MainNavProps) {
-    return (
-        // continue from here
-        <div className="flex gap-6 md:gap-10 border-2 border-gray-800">
-            {items.map((item) => (<Link key={item.title} href={item.href}>
-                {item.title}
-                </Link>)
+export function MainNav({ items, className }: { items: NavItem[]; className?: string }) {
+  const pathname = usePathname()
+  return (
+    <nav aria-label="Main" className={cn("flex gap-1", className)}>
+      {items.map((item) => {
+        // "/collection/x" belongs to "Collections" too.
+        const active = pathname.startsWith(item.href.replace(/s$/, ""))
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={active ? "page" : undefined}
+            className={cn(
+              "hover:bg-surface rounded-lg px-3 py-2 text-sm font-semibold",
+              active ? "text-foreground" : "text-muted-foreground"
             )}
-        </div>
-    )
+          >
+            {item.title}
+          </Link>
+        )
+      })}
+    </nav>
+  )
 }

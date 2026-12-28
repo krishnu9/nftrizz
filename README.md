@@ -1,34 +1,59 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# NFTRizz
 
-## Getting Started
+NFTRizz is a Solana-style NFT marketplace for generative art. You can collect pieces, trade them, bid in auctions, mint from artist drops and make your own.
 
-First, run the development server:
+![The NFTRizz home page, with a live auction and a wall of generative art](docs/screenshots/home.png)
+
+It started as a navbar in 2023 and is a hobby project, not a live marketplace. The SOL is play money, the other collectors are simulated, and nothing touches a real blockchain. Everything is saved in your browser.
+
+## What you can do
+
+- **Browse** collections by floor price, volume and change, and filter items by trait, price or rarity
+- **Buy** one item, fill a cart, or sweep the cheapest items in a collection
+- **Make offers** on one item, on a trait or on a whole collection
+- **Sell** at a fixed price, list in bulk, or run a timed or reserve auction
+- **Mint** from limited drops, or create your own items from an uploaded image or one of ten art generators
+- **Keep track** with a profile, favourites, notifications, price charts and an activity feed
+
+### Collections
+
+Every trait changes what gets drawn, so filtering by trait filters by look.
+
+![The Night Garden collection page, with its stats, filters and items](docs/screenshots/collection.png)
+
+### Auctions
+
+If you're outbid, your SOL comes straight back. A bid in the last five minutes adds time. This one is in dark mode.
+
+![An auction for Tidal Index #18 in dark mode, with its bid history](docs/screenshots/auction-dark.png)
+
+## Run it
+
+You need Node 20.9 or later and pnpm.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 and connect a demo wallet. You get 250 play SOL and three items. "Start over" in the wallet menu resets everything.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+| --- | --- |
+| `pnpm test` | Marketplace rules, seeded data and art |
+| `pnpm typecheck` | Types |
+| `pnpm lint` | Lint |
+| `pnpm build` | Production build |
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## How it fits together
 
-## Learn More
+- `lib/market/engine.ts`: every marketplace rule, as plain functions with no UI
+- `lib/market/seed.ts`: the starting collections, sales history, offers and auctions
+- `lib/market/bots.ts`: the simulated collectors, who follow the same rules you do
+- `lib/market/store.ts`: runs actions, saves to the browser and keeps the market moving
+- `lib/art/`: the ten art styles. Traits decide what's drawn, and a seed fills in the rest
+- `components/views/`: one file per page
 
-To learn more about Next.js, take a look at the following resources:
+Amounts are whole lamports, never fractions of SOL, so nothing is lost to rounding.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+See [docs/FEATURES.md](docs/FEATURES.md) for the feature list and what could come next.
