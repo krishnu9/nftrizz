@@ -1,8 +1,31 @@
 # NFTRizz
 
-A Solana-style NFT marketplace for generative art. Buy, sweep, bid, auction, make offers, mint and create.
+NFTRizz is a Solana-style NFT marketplace for generative art. You can collect pieces, trade them, bid in auctions, mint from artist drops and make your own.
 
-It's a demo: the SOL is play money, the other collectors are simulated, and nothing touches a real blockchain. Everything is saved in your browser.
+![The NFTRizz home page, with a live auction and a wall of generative art](docs/screenshots/home.png)
+
+It started as a navbar in 2023 and is a hobby project, not a live marketplace. The SOL is play money, the other collectors are simulated, and nothing touches a real blockchain. Everything is saved in your browser.
+
+## What you can do
+
+- **Browse** collections by floor price, volume and change, and filter items by trait, price or rarity
+- **Buy** one item, fill a cart, or sweep the cheapest items in a collection
+- **Make offers** on one item, on a trait or on a whole collection
+- **Sell** at a fixed price, list in bulk, or run a timed or reserve auction
+- **Mint** from limited drops, or create your own items from an uploaded image or one of ten art generators
+- **Keep track** with a profile, favourites, notifications, price charts and an activity feed
+
+### Collections
+
+Every trait changes what gets drawn, so filtering by trait filters by look.
+
+![The Night Garden collection page, with its stats, filters and items](docs/screenshots/collection.png)
+
+### Auctions
+
+If you're outbid, your SOL comes straight back. A bid in the last five minutes adds time. This one is in dark mode.
+
+![An auction for Tidal Index #18 in dark mode, with its bid history](docs/screenshots/auction-dark.png)
 
 ## Run it
 
